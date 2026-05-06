@@ -4,7 +4,11 @@ const corsMiddleware = require("cors");
 const backendApp = express();
 const appPort = process.env.PORT || 5000;
 
-backendApp.use(corsMiddleware());
+backendApp.use(
+  corsMiddleware({
+    origin: "*"
+  })
+);
 backendApp.use(express.json());
 
 backendApp.get("/message", (request, response) => {
